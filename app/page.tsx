@@ -2,11 +2,14 @@
 
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Phone, CheckCircle, Star, MapPin, Calendar } from 'lucide-react'
+import { Phone, CheckCircle, Star } from 'lucide-react'
+import Image from 'next/image'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
-import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { Navbar } from '@/components/navbar'
+import { Gallery } from '@/components/gallery'
+import { MapSection } from '@/components/map-section'
 
 const PHONE = '727-458-5171'
 const PHONE_LINK = 'tel:727-458-5171'
@@ -87,118 +90,154 @@ export default function Page() {
   }
 
   const fadeUpVariants = {
-    hidden: { opacity: 0, y: 20 },
+    hidden: { opacity: 0, y: 30 },
     visible: { opacity: 1, y: 0 },
   }
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.15,
+        delayChildren: 0.2,
+      },
+    },
+  }
+
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      {/* Sticky Call Button - Mobile */}
+    <div className="min-h-screen bg-slate-900 text-slate-100 overflow-x-hidden">
+      <Navbar />
+
+      {/* Sticky Mobile Call Button */}
       <div className="fixed bottom-6 left-4 right-4 z-40 md:hidden">
-        <a href={PHONE_LINK}>
-          <Button
-            size="lg"
-            className="w-full bg-primary text-primary-foreground hover:bg-primary/90 rounded-full h-14 font-semibold text-base shadow-lg"
+        <a href={PHONE_LINK} className="block">
+          <motion.button
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-bold py-4 px-6 rounded-full shadow-xl flex items-center justify-center gap-2 text-base"
           >
-            <Phone className="mr-2 h-5 w-5" />
-            Call Now: {PHONE}
-          </Button>
+            <Phone size={20} />
+            Call Now
+          </motion.button>
         </a>
       </div>
 
-      {/* Navigation */}
-      <nav className="sticky top-0 z-30 bg-background/80 backdrop-blur-sm border-b border-border">
-        <div className="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
-          <div className="text-2xl font-bold text-primary">Chief Lands</div>
-          <a href={PHONE_LINK} className="hidden md:block">
-            <Button variant="outline" className="gap-2 bg-transparent">
-              <Phone className="h-4 w-4" />
-              {PHONE}
-            </Button>
-          </a>
-        </div>
-      </nav>
-
       {/* Hero Section */}
-      <section className="relative overflow-hidden pt-12 pb-24 md:pt-20 md:pb-32 hero-gradient">
-        <div className="absolute inset-0 water-effect pointer-events-none" />
-        <div className="max-w-6xl mx-auto px-4 relative z-10">
+      <section id="home" className="relative overflow-hidden pt-12 pb-20 md:pt-20 md:pb-32">
+        {/* Background Image with Overlay */}
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="/hero-bg.jpg"
+            alt="Professional carpet cleaning"
+            fill
+            className="object-cover w-full h-full"
+            priority
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-slate-900/70 via-slate-900/80 to-slate-900" />
+        </div>
+
+        <div className="max-w-7xl mx-auto px-4 relative z-10">
           <motion.div
             initial="hidden"
             animate="visible"
-            transition={{ staggerChildren: 0.2 }}
-            className="text-center"
+            variants={containerVariants}
+            className="text-center max-w-3xl mx-auto"
           >
             <motion.h1
               variants={fadeUpVariants}
-              className="text-4xl md:text-6xl font-bold text-primary mb-4 text-balance"
+              className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 text-balance leading-tight"
             >
-              Professional Carpet & Floor Cleaning for Tampa Bay
+              Professional Carpet & Floor <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-blue-300">Cleaning</span>
             </motion.h1>
+
             <motion.p
               variants={fadeUpVariants}
-              className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto text-balance"
+              className="text-lg md:text-xl text-slate-200 mb-8 text-balance max-w-2xl mx-auto"
             >
-              Deep steam cleaning with pet-safe treatments. Get your carpets, upholstery, and tiles sparkling clean.
+              Deep steam cleaning with pet-safe treatments. Transform your home's cleanliness in Tampa Bay
             </motion.p>
+
             <motion.div
               variants={fadeUpVariants}
               className="flex flex-col sm:flex-row gap-4 justify-center mb-8 md:mb-0 pb-16 sm:pb-0"
             >
-              <a href={PHONE_LINK}>
-                <Button
-                  size="lg"
-                  className="bg-primary text-primary-foreground hover:bg-primary/90 h-12 px-8 font-semibold"
+              <a href={PHONE_LINK} className="w-full sm:w-auto">
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-8 py-4 rounded-lg font-bold text-lg flex items-center justify-center gap-2 shadow-lg hover:shadow-xl hover:shadow-blue-600/50 transition-all duration-300"
                 >
-                  <Phone className="mr-2 h-5 w-5" />
+                  <Phone size={20} />
                   Call Now
-                </Button>
+                </motion.button>
               </a>
-              <Button
-                size="lg"
-                variant="outline"
-                className="h-12 px-8 font-semibold bg-transparent"
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
                 onClick={() => document.getElementById('estimate')?.scrollIntoView({ behavior: 'smooth' })}
+                className="w-full sm:w-auto bg-slate-700 hover:bg-slate-600 text-white px-8 py-4 rounded-lg font-bold text-lg transition-all duration-300 border border-slate-600 hover:border-slate-500"
               >
                 Get Free Estimate
-              </Button>
+              </motion.button>
+            </motion.div>
+
+            {/* Trust Indicators */}
+            <motion.div
+              variants={fadeUpVariants}
+              className="flex flex-col sm:flex-row gap-6 justify-center items-center text-sm text-slate-300"
+            >
+              <div className="flex items-center gap-2">
+                <CheckCircle className="w-5 h-5 text-green-400" />
+                <span>Licensed & Insured</span>
+              </div>
+              <div className="hidden sm:block w-px h-5 bg-slate-600" />
+              <div className="flex items-center gap-2">
+                <CheckCircle className="w-5 h-5 text-green-400" />
+                <span>Free Estimates</span>
+              </div>
+              <div className="hidden sm:block w-px h-5 bg-slate-600" />
+              <div className="flex items-center gap-2">
+                <CheckCircle className="w-5 h-5 text-green-400" />
+                <span>Pet-Safe Treatments</span>
+              </div>
             </motion.div>
           </motion.div>
         </div>
       </section>
 
       {/* Services Section */}
-      <section className="py-20 md:py-28">
-        <div className="max-w-6xl mx-auto px-4">
-          <motion.h2
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
+      <section id="services" className="py-20 md:py-28 bg-slate-800/50">
+        <div className="max-w-7xl mx-auto px-4">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-3xl md:text-4xl font-bold text-center mb-4 text-primary"
+            transition={{ duration: 0.6 }}
+            className="text-center mb-16"
           >
-            Our Services
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="text-center text-muted-foreground mb-12"
-          >
-            Comprehensive cleaning solutions for your home
-          </motion.p>
-          <div className="grid md:grid-cols-2 gap-6">
+            <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">
+              Our <span className="text-blue-400">Services</span>
+            </h2>
+            <p className="text-lg text-slate-300 max-w-2xl mx-auto">
+              Comprehensive cleaning solutions tailored to your home's needs
+            </p>
+          </motion.div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {services.map((svc, i) => (
               <motion.div
                 key={i}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
+                transition={{ delay: i * 0.1, duration: 0.6 }}
+                whileHover={{ y: -8 }}
               >
-                <Card className="p-6 service-card-hover border-2 border-border hover:border-primary/50">
-                  <div className="text-4xl mb-3">{svc.icon}</div>
-                  <h3 className="text-xl font-semibold mb-3 text-primary">{svc.title}</h3>
-                  <p className="text-muted-foreground">{svc.description}</p>
+                <Card className="p-6 bg-slate-900/80 border border-slate-700 hover:border-blue-500 rounded-xl transition-all duration-300 h-full shadow-lg hover:shadow-xl hover:shadow-blue-600/20 backdrop-blur">
+                  <div className="text-5xl mb-4">{svc.icon}</div>
+                  <h3 className="text-xl font-bold text-white mb-3">{svc.title}</h3>
+                  <p className="text-slate-400 leading-relaxed">{svc.description}</p>
                 </Card>
               </motion.div>
             ))}
@@ -207,63 +246,74 @@ export default function Page() {
       </section>
 
       {/* Why Choose Us */}
-      <section className="py-20 md:py-28 bg-secondary/30">
-        <div className="max-w-6xl mx-auto px-4">
-          <motion.h2
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
+      <section id="why-us" className="py-20 md:py-28 bg-slate-900">
+        <div className="max-w-7xl mx-auto px-4">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-3xl md:text-4xl font-bold text-center mb-12 text-primary"
+            transition={{ duration: 0.6 }}
+            className="text-center mb-16"
           >
-            Why Choose Chief Lands?
-          </motion.h2>
-          <div className="grid md:grid-cols-2 gap-6">
+            <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">
+              Why Choose <span className="text-blue-400">Chief Lands?</span>
+            </h2>
+            <p className="text-lg text-slate-300 max-w-2xl mx-auto">
+              The trusted choice for professional carpet and floor cleaning in Tampa Bay
+            </p>
+          </motion.div>
+
+          <div className="grid md:grid-cols-2 gap-8">
             {whyChooseUs.map((reason, i) => (
               <motion.div
                 key={i}
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="flex gap-4 items-start"
+                transition={{ delay: i * 0.08, duration: 0.6 }}
+                className="flex gap-4 items-start p-4 rounded-lg hover:bg-slate-800/50 transition-colors"
               >
-                <CheckCircle className="h-6 w-6 text-primary flex-shrink-0 mt-1" />
-                <p className="text-lg">{reason}</p>
+                <CheckCircle className="h-6 w-6 text-green-400 flex-shrink-0 mt-1" />
+                <p className="text-lg text-slate-100">{reason}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Pricing / Quote Estimator */}
-      <section id="estimate" className="py-20 md:py-28">
+      {/* Quote Estimator */}
+      <section id="estimate" className="py-20 md:py-28 bg-slate-800/50">
         <div className="max-w-3xl mx-auto px-4">
-          <motion.h2
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-3xl md:text-4xl font-bold text-center mb-4 text-primary"
+            transition={{ duration: 0.6 }}
+            className="text-center mb-12"
           >
-            Get a Free Estimate
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="text-center text-muted-foreground mb-12"
-          >
-            Calculate an instant estimate below
-          </motion.p>
+            <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">
+              Get Your <span className="text-blue-400">Free Estimate</span>
+            </h2>
+            <p className="text-lg text-slate-300">
+              Calculate an instant estimate with our online tool
+            </p>
+          </motion.div>
 
-          <Card className="p-8 border-2 border-border">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="bg-slate-900 border border-slate-700 rounded-xl p-8 shadow-xl"
+          >
             <div className="space-y-6">
               <div>
-                <label className="block text-sm font-medium mb-2">Service Type</label>
+                <label className="block text-sm font-semibold text-white mb-3">Service Type</label>
                 <Select value={service} onValueChange={setService}>
-                  <SelectTrigger>
+                  <SelectTrigger className="bg-slate-800 border-slate-700 text-white">
                     <SelectValue placeholder="Select a service..." />
                   </SelectTrigger>
-                  <SelectContent>
+                  <SelectContent className="bg-slate-800 border-slate-700">
                     <SelectItem value="carpet">Carpet Cleaning</SelectItem>
                     <SelectItem value="upholstery">Upholstery Cleaning</SelectItem>
                     <SelectItem value="tile">Tile & Grout Cleaning</SelectItem>
@@ -272,12 +322,12 @@ export default function Page() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium mb-2">Number of Rooms</label>
+                <label className="block text-sm font-semibold text-white mb-3">Number of Rooms</label>
                 <Select value={rooms} onValueChange={setRooms}>
-                  <SelectTrigger>
+                  <SelectTrigger className="bg-slate-800 border-slate-700 text-white">
                     <SelectValue placeholder="Select number of rooms..." />
                   </SelectTrigger>
-                  <SelectContent>
+                  <SelectContent className="bg-slate-800 border-slate-700">
                     {[1, 2, 3, 4, 5, 6].map((num) => (
                       <SelectItem key={num} value={num.toString()}>
                         {num} {num === 1 ? 'Room' : 'Rooms'}
@@ -288,65 +338,81 @@ export default function Page() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium mb-3">Add-ons</label>
-                <div className="space-y-2">
+                <label className="block text-sm font-semibold text-white mb-3">Add-ons</label>
+                <div className="space-y-3">
                   {['Pet Stain Treatment', 'Deodorizing', 'Spot Treatment'].map((addon) => (
-                    <label key={addon} className="flex items-center gap-2 cursor-pointer">
+                    <label key={addon} className="flex items-center gap-3 cursor-pointer p-3 rounded-lg hover:bg-slate-800 transition-colors">
                       <input
                         type="checkbox"
                         checked={addOns.includes(addon)}
                         onChange={() => handleAddOnToggle(addon)}
-                        className="w-4 h-4 rounded border-border"
+                        className="w-5 h-5 rounded border-slate-600 bg-slate-700 cursor-pointer"
                       />
-                      <span className="text-sm">{addon} (+$50 each)</span>
+                      <span className="text-slate-100 font-medium">{addon} (+$50 each)</span>
                     </label>
                   ))}
                 </div>
               </div>
 
-              <Button
-                size="lg"
-                className="w-full bg-primary text-primary-foreground hover:bg-primary/90 h-12 font-semibold"
+              <motion.button
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
                 onClick={calculateEstimate}
+                className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-bold py-4 px-6 rounded-lg transition-all duration-300 text-lg shadow-lg hover:shadow-xl hover:shadow-blue-600/50"
               >
                 Calculate Estimate
-              </Button>
+              </motion.button>
 
               {estimate && (
                 <motion.div
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="bg-accent/10 border-2 border-accent rounded-lg p-6 text-center"
+                  transition={{ duration: 0.4 }}
+                  className="bg-gradient-to-br from-blue-600/20 to-blue-500/10 border-2 border-blue-500/50 rounded-xl p-8 text-center"
                 >
-                  <p className="text-sm text-muted-foreground mb-2">Estimated Price</p>
-                  <p className="text-4xl font-bold text-primary mb-4">${estimate}</p>
-                  <p className="text-xs text-muted-foreground mb-4">
+                  <p className="text-slate-400 text-sm mb-2 font-medium">Estimated Price</p>
+                  <p className="text-5xl font-bold text-blue-400 mb-4">${estimate}</p>
+                  <p className="text-xs text-slate-400 mb-6 leading-relaxed">
                     *Disclaimer: This is an estimate. Final price may vary based on specific conditions and
                     complexity.
                   </p>
-                  <a href={PHONE_LINK}>
-                    <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/90">
+                  <a href={PHONE_LINK} className="block">
+                    <motion.button
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
+                      className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-bold py-3 px-6 rounded-lg transition-all duration-300"
+                    >
                       Call to Confirm
-                    </Button>
+                    </motion.button>
                   </a>
                 </motion.div>
               )}
             </div>
-          </Card>
+          </motion.div>
         </div>
       </section>
 
+      {/* Gallery */}
+      <Gallery />
+
       {/* Testimonials */}
-      <section className="py-20 md:py-28 bg-secondary/30">
-        <div className="max-w-6xl mx-auto px-4">
-          <motion.h2
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
+      <section className="py-20 md:py-28 bg-slate-900">
+        <div className="max-w-7xl mx-auto px-4">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-3xl md:text-4xl font-bold text-center mb-12 text-primary"
+            transition={{ duration: 0.6 }}
+            className="text-center mb-16"
           >
-            What Our Clients Say
-          </motion.h2>
+            <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">
+              What Our <span className="text-blue-400">Clients Say</span>
+            </h2>
+            <p className="text-lg text-slate-300 max-w-2xl mx-auto">
+              Join hundreds of satisfied customers across Tampa Bay
+            </p>
+          </motion.div>
+
           <div className="grid md:grid-cols-3 gap-6">
             {testimonials.map((testimonial, i) => (
               <motion.div
@@ -354,16 +420,17 @@ export default function Page() {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
+                transition={{ delay: i * 0.1, duration: 0.6 }}
+                whileHover={{ y: -4 }}
               >
-                <Card className="p-6 border-2 border-border h-full flex flex-col">
-                  <div className="flex gap-1 mb-3">
+                <Card className="p-6 bg-slate-900/80 border border-slate-700 hover:border-blue-500 rounded-xl h-full shadow-lg hover:shadow-xl hover:shadow-blue-600/20 backdrop-blur transition-all duration-300">
+                  <div className="flex gap-1 mb-4">
                     {[...Array(testimonial.rating)].map((_, j) => (
-                      <Star key={j} className="h-4 w-4 fill-accent text-accent" />
+                      <Star key={j} className="h-5 w-5 fill-yellow-400 text-yellow-400" />
                     ))}
                   </div>
-                  <p className="text-muted-foreground mb-4 flex-grow">{`"${testimonial.text}"`}</p>
-                  <p className="font-semibold text-primary">{testimonial.name}</p>
+                  <p className="text-slate-300 mb-6 text-lg leading-relaxed italic">{`"${testimonial.text}"`}</p>
+                  <p className="font-bold text-blue-400">{testimonial.name}</p>
                 </Card>
               </motion.div>
             ))}
@@ -371,132 +438,121 @@ export default function Page() {
         </div>
       </section>
 
-      {/* Service Area */}
-      <section className="py-20 md:py-28">
-        <div className="max-w-6xl mx-auto px-4">
-          <motion.h2
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="text-3xl md:text-4xl font-bold text-center mb-4 text-primary"
-          >
-            Our Service Area
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="text-center text-muted-foreground mb-8"
-          >
-            Professional cleaning services throughout Tampa Bay and surrounding areas
-          </motion.p>
+      {/* Map Section */}
+      <MapSection />
 
-          <div className="grid md:grid-cols-2 gap-8">
-            <motion.div
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              className="space-y-4"
-            >
-              <div className="flex gap-3 items-start">
-                <MapPin className="h-6 w-6 text-primary flex-shrink-0 mt-1" />
-                <div>
-                  <h3 className="font-semibold text-lg mb-2">Service Areas Include:</h3>
-                  <ul className="space-y-2 text-muted-foreground">
-                    <li>• Tampa</li>
-                    <li>• St. Petersburg</li>
-                    <li>• Clearwater</li>
-                    <li>• Largo</li>
-                    <li>• Pinellas County</li>
-                    <li>• Hillsborough County</li>
-                  </ul>
-                </div>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              className="bg-secondary/50 rounded-lg p-6 border-2 border-border"
-            >
-              <div className="aspect-video bg-muted rounded-lg flex items-center justify-center">
-                <div className="text-center">
-                  <MapPin className="h-12 w-12 text-primary/30 mx-auto mb-2" />
-                  <p className="text-muted-foreground text-sm">Google Map would appear here</p>
-                  <p className="text-xs text-muted-foreground mt-2">Tampa Bay, FL</p>
-                </div>
-              </div>
-            </motion.div>
-          </div>
+      {/* Final CTA */}
+      <section className="py-20 md:py-28 bg-gradient-to-br from-blue-600 via-blue-700 to-slate-900 relative overflow-hidden">
+        <div className="absolute inset-0 opacity-20">
+          <div className="absolute top-0 right-0 w-96 h-96 bg-blue-400 rounded-full blur-3xl" />
         </div>
-      </section>
 
-      {/* Contact Section */}
-      <section className="py-20 md:py-28 bg-primary text-primary-foreground">
-        <div className="max-w-4xl mx-auto px-4 text-center">
+        <div className="max-w-4xl mx-auto px-4 relative z-10 text-center">
           <motion.h2
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-3xl md:text-4xl font-bold mb-6"
+            transition={{ duration: 0.6 }}
+            className="text-3xl md:text-5xl font-bold text-white mb-6"
           >
-            Ready to Get Your Carpets Clean?
+            Ready to Transform Your Home?
           </motion.h2>
+
           <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-lg mb-8 opacity-95"
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="text-xl text-slate-100 mb-8 max-w-2xl mx-auto"
           >
-            Contact us today for a free estimate and professional cleaning service
+            Get professional carpet cleaning today with our free estimates and pet-safe treatments
           </motion.p>
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
+
+          <motion.a
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="space-y-4"
+            transition={{ duration: 0.6, delay: 0.2 }}
+            href={PHONE_LINK}
+            className="inline-block"
           >
-            <a href={PHONE_LINK}>
-              <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 h-14 px-8">
-                <Phone className="mr-2 h-5 w-5" />
-                Call {PHONE}
-              </Button>
-            </a>
-            <p className="text-sm opacity-80">
-              Available for quick phone quotes and scheduling
-            </p>
-          </motion.div>
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="bg-white hover:bg-slate-100 text-blue-600 hover:text-blue-700 font-bold py-4 px-10 rounded-lg transition-all duration-300 text-lg shadow-xl hover:shadow-2xl flex items-center gap-2 mx-auto"
+            >
+              <Phone size={20} />
+              Call {PHONE} Now
+            </motion.button>
+          </motion.a>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="bg-foreground text-background py-12">
-        <div className="max-w-6xl mx-auto px-4">
-          <div className="grid md:grid-cols-3 gap-8 mb-8">
+      <footer className="bg-slate-950 text-slate-300 py-16 border-t border-slate-800">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+            {/* Brand */}
             <div>
-              <h3 className="font-bold text-lg mb-3">Chief Lands</h3>
-              <p className="text-sm opacity-80">Professional carpet & floor cleaning services for Tampa Bay</p>
+              <h3 className="text-white font-bold text-xl mb-3">Chief Lands</h3>
+              <p className="text-slate-400 text-sm leading-relaxed">
+                Professional carpet & floor cleaning services serving Tampa Bay with excellence and integrity.
+              </p>
             </div>
+
+            {/* Services */}
             <div>
-              <h4 className="font-semibold mb-3">Service Areas</h4>
-              <ul className="text-sm space-y-1 opacity-80">
-                <li>Tampa Bay, FL</li>
-                <li>Pinellas County</li>
-                <li>Hillsborough County</li>
+              <h4 className="text-white font-semibold mb-4">Services</h4>
+              <ul className="space-y-2 text-sm">
+                <li>
+                  <a href="#services" className="text-slate-400 hover:text-blue-400 transition-colors">
+                    Carpet Cleaning
+                  </a>
+                </li>
+                <li>
+                  <a href="#services" className="text-slate-400 hover:text-blue-400 transition-colors">
+                    Pet Stain Treatment
+                  </a>
+                </li>
+                <li>
+                  <a href="#services" className="text-slate-400 hover:text-blue-400 transition-colors">
+                    Upholstery Cleaning
+                  </a>
+                </li>
+                <li>
+                  <a href="#services" className="text-slate-400 hover:text-blue-400 transition-colors">
+                    Tile & Grout Cleaning
+                  </a>
+                </li>
               </ul>
             </div>
+
+            {/* Areas */}
             <div>
-              <h4 className="font-semibold mb-3">Contact</h4>
-              <a href={PHONE_LINK} className="text-sm font-semibold hover:underline">
+              <h4 className="text-white font-semibold mb-4">Service Areas</h4>
+              <ul className="space-y-2 text-sm text-slate-400">
+                <li>Tampa, FL</li>
+                <li>St. Petersburg</li>
+                <li>Clearwater</li>
+                <li>Largo & Pinellas County</li>
+              </ul>
+            </div>
+
+            {/* Contact */}
+            <div>
+              <h4 className="text-white font-semibold mb-4">Contact</h4>
+              <a href={PHONE_LINK} className="text-blue-400 hover:text-blue-300 font-semibold text-lg block mb-3">
                 {PHONE}
               </a>
-              <p className="text-xs opacity-80 mt-2">Available 7 days a week</p>
+              <p className="text-slate-400 text-sm mb-2">Available Mon-Sat: 8AM - 6PM</p>
+              <p className="text-slate-400 text-sm">Sunday by Appointment</p>
             </div>
           </div>
-          <div className="border-t border-background/20 pt-8 text-center text-sm opacity-80">
+
+          {/* Bottom */}
+          <div className="border-t border-slate-800 pt-8 text-center text-sm text-slate-400">
             <p>&copy; {new Date().getFullYear()} Chief Lands. All rights reserved.</p>
-            <p className="mt-2">Licensed • Insured • Local Tampa Bay Service</p>
+            <p className="mt-2">Licensed • Insured • Local Tampa Bay Service • Free Estimates</p>
           </div>
         </div>
       </footer>
