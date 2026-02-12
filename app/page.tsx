@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Phone, CheckCircle, Star } from 'lucide-react'
+import { Phone, CheckCircle, Star, ExternalLink } from 'lucide-react'
 import Image from 'next/image'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -107,6 +107,27 @@ export default function Page() {
 
   return (
     <div className="min-h-screen bg-slate-900 text-slate-100 overflow-x-hidden">
+      {/* Top Header Bar - Steam Brite Link */}
+      <div className="bg-blue-700 text-white py-2">
+        <div className="max-w-7xl mx-auto px-4 flex items-center justify-center gap-2 text-sm">
+          <span>We proudly use products from</span>
+          <a
+            href="https://www.steam-brite.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 font-bold underline underline-offset-2 hover:text-blue-200 transition-colors"
+          >
+            <img
+              src="https://www.steam-brite.com/images/graphics/header/logo_header_01.gif"
+              alt="Steam Brite"
+              className="h-5 inline-block"
+            />
+            Steam-Brite
+            <ExternalLink size={14} />
+          </a>
+        </div>
+      </div>
+
       <Navbar />
 
       {/* Sticky Mobile Call Button */}
@@ -146,9 +167,9 @@ export default function Page() {
           >
             <motion.h1
               variants={fadeUpVariants}
-              className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 text-balance leading-tight"
+              className="text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-6 text-balance leading-tight"
             >
-              Professional Carpet & Floor <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-blue-300">Cleaning</span>
+              CHIEFLAND&apos;S CARPET CLEANING <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-blue-300">SERVICE L.LC</span>
             </motion.h1>
 
             <motion.p
@@ -388,6 +409,81 @@ export default function Page() {
                 </motion.div>
               )}
             </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Products We Use - Steam Brite */}
+      <section className="py-20 md:py-28 bg-slate-900">
+        <div className="max-w-5xl mx-auto px-4">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-12"
+          >
+            <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">
+              Products <span className="text-blue-400">We Use</span>
+            </h2>
+            <p className="text-lg text-slate-300 max-w-2xl mx-auto">
+              We exclusively use professional-grade products from Steam-Brite to deliver the best results for your home
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="bg-slate-800/60 border border-slate-700 rounded-xl p-8 md:p-12 text-center shadow-xl"
+          >
+            <a
+              href="https://www.steam-brite.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block mb-6 hover:opacity-80 transition-opacity"
+            >
+              <img
+                src="https://www.steam-brite.com/images/graphics/header/logo_header_01.gif"
+                alt="Steam Brite - Professional Cleaning Equipment & Supplies"
+                className="h-16 md:h-20 mx-auto"
+              />
+            </a>
+            <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">
+              We Use This Company&apos;s Products Only
+            </h3>
+            <p className="text-slate-300 text-lg leading-relaxed max-w-2xl mx-auto mb-8">
+              At Chiefland&apos;s Carpet Cleaning Service, we trust and exclusively use Steam-Brite&apos;s professional cleaning equipment and supplies. Their commercial-grade products ensure superior cleaning results, deeper stain removal, and longer-lasting freshness for your carpets and floors.
+            </p>
+            <div className="flex flex-wrap gap-4 justify-center mb-8">
+              <div className="flex items-center gap-2 bg-slate-700/50 px-4 py-2 rounded-full">
+                <CheckCircle className="w-5 h-5 text-green-400" />
+                <span className="text-slate-200 text-sm font-medium">Commercial-Grade Equipment</span>
+              </div>
+              <div className="flex items-center gap-2 bg-slate-700/50 px-4 py-2 rounded-full">
+                <CheckCircle className="w-5 h-5 text-green-400" />
+                <span className="text-slate-200 text-sm font-medium">Professional Cleaning Solutions</span>
+              </div>
+              <div className="flex items-center gap-2 bg-slate-700/50 px-4 py-2 rounded-full">
+                <CheckCircle className="w-5 h-5 text-green-400" />
+                <span className="text-slate-200 text-sm font-medium">Trusted Industry Supplier</span>
+              </div>
+            </div>
+            <a
+              href="https://www.steam-brite.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-bold py-3 px-8 rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl hover:shadow-blue-600/50 inline-flex items-center gap-2"
+              >
+                Visit Steam-Brite
+                <ExternalLink size={18} />
+              </motion.button>
+            </a>
           </motion.div>
         </div>
       </section>
