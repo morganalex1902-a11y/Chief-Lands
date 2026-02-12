@@ -37,6 +37,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
+      <head>
+        <link rel="icon" href="/logo.jpg" />
+      </head>
       <body className="font-sans antialiased bg-slate-900 text-slate-100">{children}</body>
     </html>
   )
