@@ -118,7 +118,7 @@ export default function Page() {
             className="inline-flex items-center gap-1.5 font-bold underline underline-offset-2 hover:text-blue-200 transition-colors"
           >
             <img
-              src="https://www.steam-brite.com/images/graphics/header/logo_header_01.gif"
+              src="https://cdn.builder.io/api/v1/image/assets%2F0f00b454c21444a59a62cb373d89a358%2F6b107e1f6fc54fbda1e45c5933691847?format=webp&width=800&height=1200"
               alt="Steam Brite"
               className="h-5 inline-block"
             />
@@ -445,7 +445,7 @@ export default function Page() {
               className="inline-block mb-6 hover:opacity-80 transition-opacity"
             >
               <img
-                src="https://www.steam-brite.com/images/graphics/header/logo_header_01.gif"
+                src="https://cdn.builder.io/api/v1/image/assets%2F0f00b454c21444a59a62cb373d89a358%2F6b107e1f6fc54fbda1e45c5933691847?format=webp&width=800&height=1200"
                 alt="Steam Brite - Professional Cleaning Equipment & Supplies"
                 className="h-16 md:h-20 mx-auto"
               />
