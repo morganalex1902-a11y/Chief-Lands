@@ -24,7 +24,7 @@ export function Navbar() {
     <nav className="sticky top-0 z-50 w-full bg-gradient-to-b from-slate-900 via-slate-900 to-slate-900/95 border-b border-slate-700/50">
       <div className="max-w-7xl mx-auto px-4">
         <div className="flex items-center justify-between h-16 md:h-20">
-          {/* Logo */}
+          {/*Logo*/}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
