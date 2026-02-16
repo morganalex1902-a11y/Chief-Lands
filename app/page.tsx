@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Phone, CheckCircle, Star, ExternalLink } from 'lucide-react'
+import { Phone, CheckCircle, Star, ExternalLink, Briefcase, Clock, MapPin, Users } from 'lucide-react'
 import Image from 'next/image'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -482,6 +482,117 @@ export default function Page() {
               >
                 Visit Steam-Brite
                 <ExternalLink size={18} />
+              </motion.button>
+            </a>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Job Hiring */}
+      <section id="careers" className="py-20 md:py-28 bg-slate-800/50">
+        <div className="max-w-5xl mx-auto px-4">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-12"
+          >
+            <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">
+              We&apos;re <span className="text-blue-400">Hiring</span>
+            </h2>
+            <p className="text-lg text-slate-300 max-w-2xl mx-auto">
+              Join our growing team and build a rewarding career in professional cleaning services
+            </p>
+          </motion.div>
+
+          <div className="grid md:grid-cols-2 gap-6 mb-10">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              <Card className="p-6 bg-slate-900/80 border border-slate-700 hover:border-blue-500 rounded-xl transition-all duration-300 h-full shadow-lg hover:shadow-xl hover:shadow-blue-600/20">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-10 h-10 rounded-lg bg-blue-600/20 flex items-center justify-center">
+                    <Briefcase className="w-5 h-5 text-blue-400" />
+                  </div>
+                  <h3 className="text-xl font-bold text-white">Carpet Cleaning Technician</h3>
+                </div>
+                <div className="flex flex-wrap gap-3 mb-4">
+                  <span className="flex items-center gap-1.5 text-sm text-slate-400">
+                    <MapPin className="w-4 h-4" /> Tampa Bay, FL
+                  </span>
+                  <span className="flex items-center gap-1.5 text-sm text-slate-400">
+                    <Clock className="w-4 h-4" /> Full-Time
+                  </span>
+                </div>
+                <p className="text-slate-400 leading-relaxed mb-4">
+                  Operate professional steam cleaning equipment, perform carpet and upholstery cleaning, and deliver outstanding customer service. Training provided.
+                </p>
+                <a href={PHONE_LINK}>
+                  <Button className="bg-blue-600 hover:bg-blue-700 text-white font-semibold">
+                    Apply Now
+                  </Button>
+                </a>
+              </Card>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+            >
+              <Card className="p-6 bg-slate-900/80 border border-slate-700 hover:border-blue-500 rounded-xl transition-all duration-300 h-full shadow-lg hover:shadow-xl hover:shadow-blue-600/20">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-10 h-10 rounded-lg bg-blue-600/20 flex items-center justify-center">
+                    <Users className="w-5 h-5 text-blue-400" />
+                  </div>
+                  <h3 className="text-xl font-bold text-white">Customer Service Representative</h3>
+                </div>
+                <div className="flex flex-wrap gap-3 mb-4">
+                  <span className="flex items-center gap-1.5 text-sm text-slate-400">
+                    <MapPin className="w-4 h-4" /> Tampa Bay, FL
+                  </span>
+                  <span className="flex items-center gap-1.5 text-sm text-slate-400">
+                    <Clock className="w-4 h-4" /> Full-Time / Part-Time
+                  </span>
+                </div>
+                <p className="text-slate-400 leading-relaxed mb-4">
+                  Handle scheduling, customer inquiries, and estimates. Be the friendly voice of Chief Lands and help our clients get the service they need.
+                </p>
+                <a href={PHONE_LINK}>
+                  <Button className="bg-blue-600 hover:bg-blue-700 text-white font-semibold">
+                    Apply Now
+                  </Button>
+                </a>
+              </Card>
+            </motion.div>
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="bg-slate-900/80 border border-slate-700 rounded-xl p-8 text-center"
+          >
+            <h3 className="text-xl font-bold text-white mb-3">
+              Don&apos;t See Your Role?
+            </h3>
+            <p className="text-slate-300 mb-6 max-w-xl mx-auto">
+              We&apos;re always looking for motivated individuals to join our team. Call us to discuss opportunities.
+            </p>
+            <a href={PHONE_LINK}>
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-bold py-3 px-8 rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl hover:shadow-blue-600/50 inline-flex items-center gap-2"
+              >
+                <Phone size={18} />
+                Call to Inquire
               </motion.button>
             </a>
           </motion.div>
