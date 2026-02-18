@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { MapPin, Phone, Mail, Clock } from 'lucide-react'
+import { ContactForm } from './contact-form'
 
 export function MapSection() {
   return (
@@ -127,6 +128,21 @@ export function MapSection() {
             </motion.a>
           </motion.div>
         </div>
+
+        {/* Contact Form Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="mt-16 bg-slate-900/50 backdrop-blur rounded-xl p-8 md:p-12 border border-slate-700/50 max-w-2xl"
+        >
+          <h3 className="text-2xl font-bold text-white mb-2">Send Us Your Details</h3>
+          <p className="text-slate-400 mb-8">
+            Fill out the form below to get a free estimate. We'll respond within 24 hours.
+          </p>
+          <ContactForm />
+        </motion.div>
       </div>
     </section>
   )
